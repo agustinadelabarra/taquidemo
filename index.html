@@ -224,6 +224,22 @@ a.ghost{text-decoration:none;display:inline-flex;align-items:center}
 .fin .acc .play{padding-left:10px}
 .fin .acc .play b{width:32px;height:32px}
 @media (prefers-reduced-motion:reduce){.ev .tr,.ta .tv,.rs .mq span{animation:none}}
+/* portada en una sola pantalla: los tamaños se adaptan al alto de la ventana */
+@media (min-width:901px){
+  .app:has(#portada:not([hidden])) .bar{padding-block:clamp(10px,2.4vh,22px) 0}
+  .app:has(#portada:not([hidden])) .bar img{height:clamp(36px,7vh,64px)}
+  .portada{padding-block:0 clamp(8px,2vh,24px);gap:32px}
+  .pt h1{font-size:clamp(28px,min(5.4vw,7.6vh),64px);margin-bottom:clamp(8px,1.8vh,18px)}
+  .pt p.lead{font-size:clamp(15px,2.3vh,19px);margin-bottom:clamp(10px,2.2vh,22px)}
+  .pt ul{gap:clamp(6px,1.3vh,14px);margin-bottom:clamp(12px,2.6vh,24px)}
+  .pt li{font-size:clamp(14.5px,2.2vh,17px);line-height:1.35}
+  .pt li i{margin-top:.35em}
+  .demo{padding:clamp(9px,1.5vh,14px) 14px;gap:2px}
+  .demo .dd{margin-bottom:clamp(6px,1vh,10px)}
+  .pt .nota{margin-top:clamp(8px,1.4vh,14px)}
+  .pt .priv{margin-top:clamp(4px,1vh,18px)}
+  .collage{height:min(64vh,560px);min-height:300px}
+}
 @media (max-width:900px){
   body{overflow:auto}
   .portada{grid-template-columns:1fr;gap:24px}
@@ -237,7 +253,21 @@ a.ghost{text-decoration:none;display:inline-flex;align-items:center}
   .app{height:100dvh}
 }
 @media (max-width:560px){
-  .demos{grid-template-columns:1fr}
+  .demos{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .demo{padding:10px 9px;border-radius:13px}
+  .demo .dt{font-size:14px}
+  .demo .dd{display:none}
+  .demo .tag{margin-top:8px;font-size:10.5px;padding:4px 7px;gap:5px}
+  .demo.on .tag .dur{display:none}
+  .app:has(#portada:not([hidden])) .bar{padding-block:12px 0}
+  .app:has(#portada:not([hidden])) .bar img{height:38px}
+  .portada{padding-block:0 10px}
+  .pt h1{font-size:clamp(26px,8vw,34px);margin-bottom:10px}
+  .pt p.lead{font-size:15px;margin-bottom:12px}
+  .pt ul{gap:8px;margin-bottom:16px}
+  .pt li{font-size:14.5px;line-height:1.35}
+  .pt .nota{margin-top:10px;font-size:12px}
+  .pt .priv{margin-top:6px;font-size:11px}
   .pt ul{grid-template-columns:1fr}
   .collage{display:none}
   .bar .by{display:none}
@@ -269,7 +299,7 @@ a.ghost{text-decoration:none;display:inline-flex;align-items:center}
       <div class="demos">
         <button class="demo pronto" type="button" data-tipo="invitaciones" aria-disabled="true"><span class="dt">Invitaciones</span><span class="dd">Galas y fiestas</span><span class="tag">Próximamente</span></button>
         <button class="demo pronto" type="button" data-tipo="venta" aria-disabled="true"><span class="dt">Venta de entradas</span><span class="dd">Sin ubicación</span><span class="tag">Próximamente</span></button>
-        <button class="demo on" id="b-play" type="button"><span class="dt">Con ubicación</span><span class="dd">Funciones en sala</span><span class="tag"><b></b>Ver la demo · <span id="dur">1:36</span></span></button>
+        <button class="demo on" id="b-play" type="button"><span class="dt">Con ubicación</span><span class="dd">Funciones en sala</span><span class="tag"><b></b>Ver la demo<span class="dur"> · <span id="dur">1:36</span></span></span></button>
       </div>
       <span class="nota">Recorrido automático por la app real, con datos de ejemplo.</span>
       <span class="priv">Usamos Google Analytics para medir de forma anónima cómo se usa esta página. No pedimos ni guardamos datos personales.</span>
